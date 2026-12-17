@@ -18,11 +18,15 @@ jobs:
         uses: actions/checkout@v3
 
       - name: Install dependencies
-        # php-codesniffer is used for the PSR-2 conformance test.
+        # PHP_CodeSniffer is used for the PSR-2 conformance test.
+        # It is installed with Composer because newer Ubuntu releases
+        # no longer provide the php-codesniffer package.
         # shellcheck for testing shell scripts for common pitfalls
         run: |
              sudo apt-get --quiet update
-             sudo apt-get install --yes php-codesniffer shellcheck
+             sudo apt-get install --yes shellcheck
+             composer global require --no-interaction squizlabs/php_codesniffer
+             echo "$(composer global config bin-dir --absolute --quiet)" >> "$GITHUB_PATH"
 
       - name: Run php-codeniffer and shellcheck
         run: dist/pre-commit.sh .
