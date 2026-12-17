@@ -1,6 +1,8 @@
-.git
 dist/
 .*
+BNBDaten/
+bnb/BNBDaten/
 Dockerfile
 *.md
 LICENSE
+venv*
